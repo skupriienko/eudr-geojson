@@ -1,0 +1,10 @@
+eudr-traces-geojson-bridge
+Copyright 2026 TOKQOR Systems
+
+This product includes software developed for EU Deforestation Regulation (EUDR)
+TRACES NT WGS84 GeoJSON Polygon Topology, Ring-Closure, 4-Hectare Area Threshold,
+and Anti-Self-Intersection validation.
+
+Licensed under the Apache License, Version 2.0 (see LICENSE) and subject to
+commercial enterprise terms for organizations >=200 employees or >=$10M ARR
+(see LICENSE-COMMERCIAL.md).
