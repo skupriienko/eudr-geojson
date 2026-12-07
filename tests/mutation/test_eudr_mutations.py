@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import copy
 
-from tests.unit.test_eudr_rules import VALID_POLYGON_FEATURE
 from eudr_traces_geojson_bridge.engine import validate_eudr_geojson
+from tests.unit.test_eudr_rules import VALID_POLYGON_FEATURE
 
 
 def test_mutation_out_of_bounds_wgs84_triggers_wgs84_01() -> None:

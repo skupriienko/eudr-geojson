@@ -7,11 +7,11 @@ import io
 import json
 from pathlib import Path
 
-from tests.unit.test_eudr_rules import VALID_POLYGON_FEATURE
 from eudr_traces_geojson_bridge.cli import main as cli_main
 from eudr_traces_geojson_bridge.engine import validate_eudr_geojson
 from eudr_traces_geojson_bridge.license_guard import check_license_status, create_license_key
 from eudr_traces_geojson_bridge.mcp_server import MCP_PROTOCOL_VERSION, serve_stdio
+from tests.unit.test_eudr_rules import VALID_POLYGON_FEATURE
 
 
 def test_integration_cli_end_to_end(tmp_path: Path) -> None:

@@ -93,9 +93,7 @@ def _segments_intersect(
         return True
     if o3 == 0 and on_seg(q1, q2, p1):
         return True
-    if o4 == 0 and on_seg(q1, q2, p2):
-        return True
-    return False
+    return bool(o4 == 0 and on_seg(q1, q2, p2))
 
 
 def ring_has_self_intersection(ring: list[list[float]]) -> bool:
@@ -253,7 +251,8 @@ def validate_eudr_geojson(geojson_data: dict[str, Any]) -> ValidationReport:
 
     total_area_ha = 0.0
     for idx, feat in enumerate(features, start=1):
-        props = feat.get("properties") if isinstance(feat.get("properties"), dict) else {}
+        raw_props = feat.get("properties")
+        props: dict[str, Any] = raw_props if isinstance(raw_props, dict) else {}
         plot_id = str(feat.get("id") or props.get("plot_id") or f"plot-{idx}")
         geom = feat.get("geometry")
         if not isinstance(geom, dict):

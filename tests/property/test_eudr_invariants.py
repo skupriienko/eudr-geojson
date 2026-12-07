@@ -4,11 +4,11 @@ from __future__ import annotations
 
 import random
 
-from tests.unit.test_eudr_rules import VALID_POLYGON_FEATURE
 from eudr_traces_geojson_bridge.engine import (
     compute_geodesic_ring_area_hectares,
     validate_eudr_geojson,
 )
+from tests.unit.test_eudr_rules import VALID_POLYGON_FEATURE
 
 
 def test_property_receipt_determinism() -> None:
