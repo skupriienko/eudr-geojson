@@ -3,9 +3,9 @@ requires = ["setuptools>=68.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "eudr-traces-geojson-bridge"
-version = "0.1.0"
-description = "EU Deforestation Regulation (EUDR) TRACES NT WGS84 GeoJSON Polygon Topology, Ring-Closure, 4-Hectare Area Threshold & Anti-Self-Intersection Bridge."
+name = "eudr-geojson"
+version = "0.1.1"
+description = "Eliminate EU TRACES NT polygon rejections before due-diligence filing. Validates WGS84 GeoJSON ring closure, anti-self-intersection, and the 4-hectare polygon vs. point threshold."
 readme = "README.md"
 license = "Apache-2.0"
 requires-python = ">=3.11"
@@ -23,8 +23,8 @@ classifiers = [
 ]
 
 [project.scripts]
-eudr-traces-geojson-bridge = "eudr_traces_geojson_bridge.cli:main"
-eudr-traces-geojson-bridge-mcp = "eudr_traces_geojson_bridge.mcp_server:main"
+eudr-geojson = "eudr_geojson.cli:main"
+eudr-geojson-mcp = "eudr_geojson.mcp_server:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
@@ -46,3 +46,7 @@ strict = true
 python_version = "3.11"
 warn_return_any = true
 warn_unused_configs = true
+
+[tool.mutmut]
+paths_to_mutate = ["src/eudr_geojson"]
+tests_dir = ["tests"]

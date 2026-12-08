@@ -1,4 +1,4 @@
-"""CLI entrypoint for eudr-traces-geojson-bridge."""
+"""CLI entrypoint for eudr-geojson."""
 
 from __future__ import annotations
 
@@ -18,7 +18,7 @@ from .license_guard import check_license_status
 
 def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        prog="eudr-traces-geojson-bridge",
+        prog="eudr-geojson",
         description="EUDR TRACES NT WGS84 GeoJSON Polygon & 4-Hectare Compliance Bridge",
     )
     sub = parser.add_subparsers(dest="command", required=True)

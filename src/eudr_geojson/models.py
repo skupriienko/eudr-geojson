@@ -1,4 +1,4 @@
-"""Data models for eudr-traces-geojson-bridge."""
+"""Data models for eudr-geojson."""
 
 from __future__ import annotations
 

@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from eudr_traces_geojson_bridge.engine import validate_eudr_geojson
-from eudr_traces_geojson_bridge.mcp_server import MAX_PAYLOAD_BYTES, handle_raw_line
+from eudr_geojson.engine import validate_eudr_geojson
+from eudr_geojson.mcp_server import MAX_PAYLOAD_BYTES, handle_raw_line
 
 
 def test_fuzz_malformed_geojson_never_crashes() -> None:

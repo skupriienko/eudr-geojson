@@ -1,28 +1,47 @@
-# eudr-traces-geojson-bridge
+# `eudr-geojson`
 
-Deterministic **EU Deforestation Regulation (EUDR) TRACES NT** WGS84 GeoJSON compliance bridge.
+![Version](https://img.shields.io/badge/version-0.1.1-blue)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
+[![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-blue.svg)](https://www.python.org/downloads/)
 
-## Features
+**EU Deforestation Regulation (EUDR) TRACES GeoJSON Bridge** — Eliminate EU TRACES NT polygon rejections before due-diligence filing. Validates WGS84 GeoJSON ring closure, anti-self-intersection, and the 4-hectare polygon vs. point threshold.
 
-- **Zero Third-Party Runtime Dependencies**: Pure Python 3.11+ standard library.
-- **6 Deterministic Rule Families**:
-  1. `EUDR-WGS84-01`: WGS84 coordinate bounds (`-180..180`, `-90..90`).
-  2. `EUDR-RING-02`: Polygon ring closure (`ring[0] == ring[-1]`) and minimum 4-vertex LinearRing check.
-  3. `EUDR-AREA-03`: Spherical-excess WGS84 geodesic area in hectares; enforces Polygon/MultiPolygon for `>= 4.0 ha` plots.
-  4. `EUDR-INTERSECT-04`: Segment-intersection anti-self-intersection detector.
-  5. `EUDR-TRACES-05`: TRACES NT DDS country, HS/CN commodity code, and cutoff date checks.
-  6. `AUDIT-SHA-06`: Deterministic canonical SHA-256 audit receipt generation and verification.
-- **MCP 2026-07-28 Stdio Server**: 4 MiB payload guard, `initialize`, `ping`, `tools/list`, and `tools/call`.
-- **Offline Commercial License Guard**: Free for `<200` employees and `<$10M` ARR; offline HMAC-SHA256 key for enterprise.
+## Why This Exists
 
-## Quick Start
+Commodity importers get blocked at EU borders when TRACES NT rejects GeoJSON geolocation files for unclosed rings, self-intersecting polygons, or plots >=4 hectares submitted as single points. Discovering geometry errors during customs clearance halts shipments.
+
+## Quickstart & Verified Examples
+
+Install editable or from source in Python 3.11+:
 
 ```bash
-PYTHONPATH=src python3 -m eudr_traces_geojson_bridge.cli validate plots.geojson
-PYTHONPATH=src python3 -m eudr_traces_geojson_bridge.mcp_server
-PYTHONPATH=src pytest -W error
+pip install -e .
+eudr-geojson license --json
+python examples/quickstart.py
 ```
 
-## License
+Key capabilities:
 
-Dual-licensed under Apache-2.0 (`LICENSE`) and Commercial Enterprise Terms (`LICENSE-COMMERCIAL.md`).
+- **Zero Runtime Python Dependencies:** Runs on Python `>=3.11` standard library.
+- **Deterministic Validation:** Repeatable pass/fail outputs suited for CI/CD gates and pre-flight audits.
+- **MCP Server (`eudr-geojson-mcp`):** Exposes deterministic validation tools over stdio MCP.
+
+## Technical Architecture & Specialist Reference
+
+See [docs/spec.md](docs/spec.md) for the full technical specification, schema rules, and exit codes.
+
+- `src/eudr_geojson/__init__.py`: Public Python API (12 exported symbols).
+- `src/eudr_geojson/cli.py`: CLI entrypoint supporting `validate, area, verify-receipt, license` subcommands.
+- `src/eudr_geojson/mcp_server.py`: Stdio MCP server entrypoint (`eudr-geojson-mcp`).
+- `examples/quickstart.py`: Runnable end-to-end verification script.
+- `tests/`: Unit, integration, property, and mutation/fuzz test suites.
+
+## When NOT to Use
+
+- **Not a TRACES NT API Client:** Validates and repairs GeoJSON locally; it does not submit Due Diligence Statements to EU TRACES NT.
+- **Not a Satellite Deforestation Classifier:** Checks polygon topology, CRS bounds, and area thresholds rather than analyzing Sentinel imagery.
+- **Not a General GIS Suite:** Focused strictly on EUDR Article 9 geolocation compliance.
+
+## Maintainer
+
+Serhii Kupriienko (@skupriienko) — https://github.com/skupriienko · https://skupriienko.github.io/

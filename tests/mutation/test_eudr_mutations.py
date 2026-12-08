@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import copy
 
-from eudr_traces_geojson_bridge.engine import validate_eudr_geojson
+from eudr_geojson.engine import validate_eudr_geojson
 from tests.unit.test_eudr_rules import VALID_POLYGON_FEATURE
 
 

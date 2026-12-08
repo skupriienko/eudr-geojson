@@ -1,8 +1,8 @@
-# Commercial License — eudr-traces-geojson-bridge
+# Commercial License — eudr-geojson
 
 ## Dual-Licensing Summary
 
-`eudr-traces-geojson-bridge` is available under two licensing models:
+`eudr-geojson` is available under two licensing models:
 
 1. **Community / Small-Organization Tier (Free)**
    - Available at no charge under the Apache License 2.0 for individuals, open-source projects,
@@ -16,7 +16,7 @@
      without any network call-home or telemetry.
    - Key format: `EUDR-ENT-V1.<base64url_payload>.<hmac_sha256_hex>`
    - Set via environment variable `EUDR_TRACES_GEOJSON_BRIDGE_LICENSE_KEY` or `--license-key`
-     CLI flag, or stored at `~/.config/eudr-traces-geojson-bridge/license.key`.
+     CLI flag, or stored at `~/.config/eudr-geojson/license.key`.
 
 ## Offline Verification Guarantees
 

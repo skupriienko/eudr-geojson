@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import random
 
-from eudr_traces_geojson_bridge.engine import (
+from eudr_geojson.engine import (
     compute_geodesic_ring_area_hectares,
     validate_eudr_geojson,
 )

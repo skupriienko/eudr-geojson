@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from eudr_traces_geojson_bridge.engine import (
+from eudr_geojson.engine import (
     compute_geodesic_ring_area_hectares,
     ring_has_self_intersection,
     validate_eudr_geojson,

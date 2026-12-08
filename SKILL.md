@@ -1,9 +1,9 @@
 ---
-name: eudr-traces-geojson-bridge
+name: eudr-geojson
 description: EU Deforestation Regulation (EUDR) TRACES NT WGS84 GeoJSON Polygon Topology, Ring-Closure, 4-Hectare Area Threshold & Anti-Self-Intersection Bridge.
 ---
 
-# eudr-traces-geojson-bridge
+# eudr-geojson
 
 Validate EUDR TRACES NT GeoJSON plots (`Point`, `Polygon`, `MultiPolygon`) for WGS84 bounds, ring closure, geodesic hectare area (`>= 4.0 ha` polygon requirement), anti-self-intersection, and DDS metadata with zero runtime dependencies.
 
@@ -11,16 +11,16 @@ Validate EUDR TRACES NT GeoJSON plots (`Point`, `Polygon`, `MultiPolygon`) for W
 
 ```bash
 # Validate a GeoJSON Feature / FeatureCollection for TRACES NT
-eudr-traces-geojson-bridge validate plots.geojson --format json
+eudr-geojson validate plots.geojson --format json
 
 # Compute geodesic area in hectares for a GeoJSON geometry
-eudr-traces-geojson-bridge area plot.geojson
+eudr-geojson area plot.geojson
 
 # Verify canonical SHA-256 audit receipt
-eudr-traces-geojson-bridge verify-receipt plots.geojson <sha256_hex>
+eudr-geojson verify-receipt plots.geojson <sha256_hex>
 
 # Start MCP stdio JSON-RPC 2.0 server (protocol 2026-07-28)
-eudr-traces-geojson-bridge-mcp
+eudr-geojson-mcp
 ```
 
 ## Deterministic Rules

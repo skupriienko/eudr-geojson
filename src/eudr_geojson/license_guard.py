@@ -1,4 +1,4 @@
-"""Offline commercial/community license guard for eudr-traces-geojson-bridge."""
+"""Offline commercial/community license guard for eudr-geojson."""
 
 from __future__ import annotations
 
@@ -15,7 +15,7 @@ from typing import Any
 KEY_PREFIX = "EUDR-ENT-V1"
 ENV_LICENSE_KEY = "EUDR_TRACES_GEOJSON_BRIDGE_LICENSE_KEY"
 ENV_LICENSE_SECRET = "EUDR_TRACES_GEOJSON_BRIDGE_HMAC_SECRET"
-DEFAULT_PUBLIC_VERIFY_SECRET = "eudr-traces-geojson-bridge-offline-v1-hmac-key"
+DEFAULT_PUBLIC_VERIFY_SECRET = "eudr-geojson-offline-v1-hmac-key"
 
 
 @dataclass(frozen=True, slots=True)
@@ -41,7 +41,7 @@ class LicenseStatus:
 
 def default_license_path() -> Path:
     """Return the default user-level license file path."""
-    return Path.home() / ".config" / "eudr-traces-geojson-bridge" / "license.key"
+    return Path.home() / ".config" / "eudr-geojson" / "license.key"
 
 
 def _b64url_encode(raw: bytes) -> str:
