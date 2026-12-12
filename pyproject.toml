@@ -1,10 +1,10 @@
 [build-system]
-requires = ["setuptools>=68.0"]
+requires = ["setuptools>=75.0.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "eudr-geojson"
-version = "0.1.1"
+version = "0.1.2"
 description = "Eliminate EU TRACES NT polygon rejections before due-diligence filing. Validates WGS84 GeoJSON ring closure, anti-self-intersection, and the 4-hectare polygon vs. point threshold."
 readme = "README.md"
 license = "Apache-2.0"
@@ -50,3 +50,6 @@ warn_unused_configs = true
 [tool.mutmut]
 paths_to_mutate = ["src/eudr_geojson"]
 tests_dir = ["tests"]
+
+[tool.setuptools.package-data]
+eudr_geojson = ["py.typed"]

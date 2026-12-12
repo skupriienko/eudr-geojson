@@ -11,7 +11,7 @@ from .engine import (
 from .license_guard import LicenseStatus, check_license_status, create_license_key
 from .models import PlotSummary, RuleFinding, Severity, ValidationReport
 
-__version__ = "0.1.1"
+__version__ = "0.1.2"
 
 __all__ = [
     "LicenseStatus",
