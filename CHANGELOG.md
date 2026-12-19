@@ -10,4 +10,3 @@
 - Renamed repository and Python package to `eudr-geojson` (`eudr_geojson`).
 - Added `docs/spec.md`, verified `examples/`, and polished `README.md` and package metadata.
 - Verified `pytest`, CLI entrypoints, and Rust checks (where applicable).
-

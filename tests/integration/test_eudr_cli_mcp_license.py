@@ -71,9 +71,7 @@ def test_integration_offline_hmac_license_guard(tmp_path: Path) -> None:
     assert comm.licensed is True
     assert comm.tier == "community"
 
-    req_ent = check_license_status(
-        employees=250, arr_usd=250_000, license_path=tmp_path / "no.key"
-    )
+    req_ent = check_license_status(employees=250, arr_usd=250_000, license_path=tmp_path / "no.key")
     assert req_ent.licensed is False
     assert req_ent.tier == "enterprise_required"
 

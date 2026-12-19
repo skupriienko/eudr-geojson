@@ -30,9 +30,7 @@ def test_mutation_self_intersecting_bowtie_triggers_intersect_04() -> None:
         "id": "bowtie-1",
         "geometry": {
             "type": "Polygon",
-            "coordinates": [
-                [[0.0, 0.0], [0.01, 0.01], [0.01, 0.0], [0.0, 0.01], [0.0, 0.0]]
-            ],
+            "coordinates": [[[0.0, 0.0], [0.01, 0.01], [0.01, 0.0], [0.0, 0.01], [0.0, 0.0]]],
         },
     }
     report = validate_eudr_geojson(bowtie)
